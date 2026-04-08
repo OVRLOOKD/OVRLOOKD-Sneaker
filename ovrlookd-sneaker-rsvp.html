@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OVRLOOKD Sneaker — Streamer RSVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07090e;
+    --surface: #0d1017;
+    --surface2: #121620;
+    --border: #1c2130;
+    --accent: #00e5ff;
+    --accent2: #ff3c5a;
+    --gold: #f5c518;
+    --green: #00c47a;
+    --text: #e6e9f0;
+    --muted: #5c6478;
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 52px 52px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(130px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 600px; height: 600px; background: rgba(0,229,255,0.12); top: -200px; right: -150px; }
+  .blob-2 { width: 500px; height: 500px; background: rgba(255,60,90,0.09); bottom: -150px; left: -120px; }
+  .blob-3 { width: 300px; height: 300px; background: rgba(245,197,24,0.07); top: 40%; left: 50%; transform: translateX(-50%); }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 64px 24px 100px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.25);
+    background: rgba(0,229,255,0.05);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  .tag::before { content: '⚽'; font-size: 13px; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 15vw, 108px);
+    line-height: 0.85;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  h1 span {
+    display: block;
+    -webkit-text-stroke: 1.5px var(--accent);
+    color: transparent;
+  }
+
+  .hosted-by {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .hosted-by strong { color: var(--accent); font-weight: 600; }
+
+  .prize-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    background: rgba(245,197,24,0.08);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .prize-pill::before { content: '👟'; font-size: 15px; }
+
+  /* Stats */
+  .stat-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 44px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 22px;
+  }
+
+  .stat .s-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat .s-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-bottom: 44px;
+    animation: fadeUp 0.7s 0.15s ease both;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--border) 100%);
+    z-index: 0;
+  }
+
+  .tl-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 10px;
+  }
+
+  .tl-step.active .tl-dot {
+    border-color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    box-shadow: 0 0 16px rgba(0,229,255,0.2);
+  }
+
+  .tl-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .tl-sub { font-size: 10px; color: var(--muted); }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,229,255,0.12);
+  }
+
+  /* Form fields */
+  form { animation: fadeUp 0.7s 0.2s ease both; }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  label .req { color: var(--accent2); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.07);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235c6478' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select option { background: #0d1017; }
+  textarea { resize: vertical; min-height: 90px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Pill radios */
+  .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 13px;
+    user-select: none;
+  }
+
+  .pill:hover { border-color: rgba(0,229,255,0.35); }
+  .pill:has(input:checked) { border-color: var(--accent); background: rgba(0,229,255,0.07); }
+  .pill:has(input:checked) span { color: var(--accent); font-weight: 600; }
+
+  .pill input[type="radio"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer; padding: 0; border: none; flex-shrink: 0;
+  }
+
+  /* Checkboxes */
+  .check-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: rgba(0,229,255,0.25); }
+  .check-item:has(input:checked) { border-color: rgba(0,229,255,0.3); background: rgba(0,229,255,0.04); }
+
+  .check-item input[type="checkbox"] {
+    width: 17px; height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer; flex-shrink: 0;
+    margin-top: 1px; padding: 0; border: none;
+  }
+
+  .check-item span { font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .check-item:has(input:checked) span { color: var(--text); }
+  .check-item span strong { color: var(--text); font-weight: 600; }
+
+  /* Info panels */
+  .info-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+
+  .info-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .info-panel-header .icon { font-size: 18px; }
+
+  .info-panel-header h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .info-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .info-panel ul li {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .info-panel ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Wildcard panel */
+  .wildcard-panel {
+    background: linear-gradient(135deg, rgba(245,197,24,0.06), rgba(245,197,24,0.02));
+    border: 1px solid rgba(245,197,24,0.22);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .wildcard-panel .wc-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .wc-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(245,197,24,0.12);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .wc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.07em;
+    color: var(--gold);
+  }
+
+  .wc-subtitle { font-size: 11px; color: var(--muted); }
+
+  .wildcard-panel ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .wildcard-panel ul li {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .wildcard-panel ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Kickoff alert */
+  .kickoff-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(0,196,122,0.07);
+    border: 1px solid rgba(0,196,122,0.25);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+
+  .kickoff-alert .ka-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .kickoff-alert .ka-title { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 4px; }
+  .kickoff-alert .ka-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 28px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Errors */
+  .error-msg {
+    display: none;
+    font-size: 11.5px;
+    color: var(--accent2);
+    margin-top: 7px;
+  }
+
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea { border-color: var(--accent2); }
+  .field.invalid .error-msg { display: block; }
+
+  /* Photo upload */
+  .photo-upload-box {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    background: var(--surface);
+  }
+
+  .photo-upload-box:hover {
+    border-color: rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.03);
+  }
+
+  .photo-upload-box.has-photo {
+    border-color: rgba(0,229,255,0.35);
+    padding: 16px;
+  }
+
+  .photo-upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0;
+    background: none;
+  }
+
+  .upload-placeholder .up-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+
+  .upload-placeholder .up-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .upload-placeholder .up-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .upload-placeholder .up-sub span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .photo-preview {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .photo-preview img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+  }
+
+  .photo-preview .preview-name {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .photo-preview .remove-photo {
+    font-size: 11px;
+    color: var(--accent2);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Submit */
+  .submit-area { margin-top: 36px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 21px;
+    letter-spacing: 0.12em;
+    border: none;
+    border-radius: var(--radius);
+    padding: 19px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.25s;
+  }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,229,255,0.25); }
+  .submit-btn:hover::after { opacity: 0.07; }
+  .submit-btn:active { transform: translateY(0); box-shadow: none; }
+
+  .submit-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* Success */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .success-icon { font-size: 60px; display: block; margin-bottom: 20px; }
+
+  .success h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .success p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 540px) {
+    .row { grid-template-columns: 1fr; }
+    .stat-bar { grid-template-columns: repeat(2, 1fr); }
+    .timeline { display: none; }
+    .wildcard-panel ul { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">Streamer Registration</div>
+    <h1>OVRLOOKD<span>SNEAKER</span></h1>
+    <p class="hosted-by">Hosted by <strong>Slim2TheGlobe</strong> · EAFC26 Creator Tournament</p>
+    <div class="prize-pill">Custom Nike Sneakers for the Winner</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stat-bar">
+    <div class="stat">
+      <div class="s-label">Participants</div>
+      <div class="s-value">12 Streamers</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline">
+    <div class="tl-step active">
+      <div class="tl-dot">📋</div>
+      <div class="tl-title">Register</div>
+      <div class="tl-sub">Fill this form</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-dot">🎨</div>
+      <div class="tl-title">Live Draw</div>
+      <div class="tl-sub">T−48 Hours</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-dot">⚽</div>
+      <div class="tl-title">Tournament</div>
+      <div class="tl-sub">7:00 PM Kickoff</div>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <form id="rsvpForm" action="https://formspree.io/f/mojpbokk" method="POST" novalidate enctype="multipart/form-data">
+
+    <div class="section-label">Your Details</div>
+
+    <div class="row">
+      <div class="field" id="f-name">
+        <label>Real Name <span class="req">*</span></label>
+        <input type="text" name="name" placeholder="e.g. John Doe" />
+        <div class="error-msg">Please enter your name.</div>
+      </div>
+      <div class="field" id="f-streamer">
+        <label>Streamer / Channel Name <span class="req">*</span></label>
+        <input type="text" name="streamer_name" placeholder="e.g. Slim2TheGlobe" />
+        <div class="error-msg">Please enter your streamer name.</div>
+      </div>
+    </div>
+
+    <div class="field" id="f-email">
+      <label>Email Address <span class="req">*</span></label>
+      <input type="email" name="email" placeholder="you@example.com" />
+      <div class="error-msg">Please enter a valid email address.</div>
+    </div>
+
+    <div class="field" id="f-channel">
+      <label>Streaming Channel Link <span class="req">*</span></label>
+      <input type="url" name="channel_url" placeholder="https://twitch.tv/yourchannel" />
+      <div class="error-msg">Please enter your channel URL.</div>
+    </div>
+
+    <div class="divider"><span>Platform & Game</span></div>
+
+    <div class="section-label">Platform</div>
+
+    <div class="field" id="f-platform">
+      <label>Primary Platform <span class="req">*</span></label>
+      <div class="pill-group">
+        <label class="pill"><input type="radio" name="platform" value="PS5" /><span>🎮 PS5</span></label>
+        <label class="pill"><input type="radio" name="platform" value="Xbox Series X" /><span>🟢 Xbox Series X</span></label>
+        <label class="pill"><input type="radio" name="platform" value="PC" /><span>💻 PC</span></label>
+      </div>
+      <div class="error-msg">Please select your platform.</div>
+    </div>
+
+    <div class="row">
+      <div class="field" id="f-ingame">
+        <label>In-Game Username <span class="req">*</span></label>
+        <input type="text" name="ingame_username" placeholder="Your EAFC26 username" />
+        <div class="error-msg">Please enter your in-game username.</div>
+      </div>
+      <div class="field">
+        <label>Streaming Platform</label>
+        <select name="streaming_platform">
+          <option value="" disabled selected>Select platform</option>
+          <option>Twitch</option>
+          <option>YouTube</option>
+          <option>Kick</option>
+          <option>TikTok Live</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"><span>Tournament Information</span></div>
+
+    <!-- Kickoff alert -->
+    <div class="kickoff-alert">
+      <div class="ka-icon">🕖</div>
+      <div class="ka-body">
+        <div class="ka-title">All Matches Kick Off Simultaneously at 7:00 PM</div>
+        <div class="ka-desc">Every group stage match starts at the same time. An OVRLOOKD team member will be present in your chat throughout to track scores, goal differences, and wildcard usage in real time.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Tournament Format</div>
+
+    <div class="info-panel">
+      <div class="info-panel-header">
+        <span class="icon">🏟️</span>
+        <h3>Group Stage — 3 Groups of 4</h3>
+      </div>
+      <ul>
+        <li>Groups A, B & C — each player plays everyone in their group once</li>
+        <li>Win = 3 pts &nbsp;·&nbsp; Loss = 0 pts</li>
+        <li>Tie-breakers in order: Goal Difference → Goals Scored → Playoff</li>
+        <li>Top 2 from each group automatically qualify for the Quarterfinals</li>
+        <li>The 2 best third-place teams across all groups also qualify (8 teams total)</li>
+      </ul>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-panel-header">
+        <span class="icon">⚡</span>
+        <h3>Knockout Stage</h3>
+      </div>
+      <ul>
+        <li>The 3 group winners pick their Quarterfinal opponent (cannot pick from own group)</li>
+        <li>48-hour window between the live draw and tournament kickoff to prepare and play friendlies</li>
+        <li>Draw stream hosted by Slim2TheGlobe also marks the live Nike sneaker design reveal for the prize</li>
+        <li>Teams drawn from two hats: 12 creators + 16 teams rated 4–5 stars</li>
+      </ul>
+    </div>
+
+    <div class="wildcard-panel">
+      <div class="wc-header">
+        <div class="wc-icon">🃏</div>
+        <div>
+          <div class="wc-title">"Last Goal Wins" Wildcard</div>
+          <div class="wc-subtitle">One per participant · Group Stage & Quarterfinals only</div>
+        </div>
+      </div>
+      <ul>
+        <li>Activate from the 70th minute and beyond</li>
+        <li>Ball must be in your own half, dead or out of bounds</li>
+        <li>Next goal scored wins the match</li>
+        <li>Scoreline still affects goal difference</li>
+        <li>No goal after activation = score stands</li>
+        <li>Not available in Semi-Finals or Final</li>
+      </ul>
+    </div>
+
+    <div class="divider"><span>Eligibility</span></div>
+
+    <div class="section-label">Requirements Confirmation</div>
+
+    <div class="field" id="f-reqs">
+      <label>I confirm I meet all of the following requirements <span class="req">*</span></label>
+      <div class="check-list">
+        <label class="check-item">
+          <input type="checkbox" name="req_active" />
+          <span>I am an <strong>active streamer</strong> with regular content</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="req_eafc" />
+          <span>I own <strong>EAFC26</strong></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="req_console" />
+          <span>I own a <strong>PS5, Xbox Series X, or PC</strong></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="req_online" />
+          <span>I can <strong>add participants as in-game friends</strong> to play online friendlies</span>
+        </label>
+      </div>
+      <div class="error-msg">You must confirm all four requirements to register.</div>
+    </div>
+
+    <div class="section-label">Agreements</div>
+
+    <div class="field" id="f-rules">
+      <div class="check-list">
+        <label class="check-item">
+          <input type="checkbox" name="agree_rules" />
+          <span>I have read and agree to the <strong>OVRLOOKD Sneaker rules</strong>, including the group stage format, qualification structure, knockout rules, and the "Last Goal Wins" wildcard mechanic</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="agree_draw" />
+          <span>I understand I must <strong>tune in to the live draw stream</strong> hosted by Slim2TheGlobe, held 48 hours before the tournament</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="agree_kickoff" />
+          <span>I understand all matches <strong>kick off simultaneously at 7:00 PM</strong> and that an OVRLOOKD representative will be present in my chat to monitor scores and wildcards</span>
+        </label>
+      </div>
+      <div class="error-msg">Please confirm all three agreements to continue.</div>
+    </div>
+
+    <div class="field">
+      <label>Anything else? (Optional)</label>
+      <textarea name="notes" placeholder="Questions, scheduling notes, or anything Slim2TheGlobe should know..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Profile Photo <span style="font-size:11px;color:var(--muted);font-weight:400;">(Optional)</span></label>
+      <div class="photo-upload-box" id="photoBox">
+        <input type="file" name="photo" accept="image/*" id="photoInput" />
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          <span class="up-icon">🖼️</span>
+          <div class="up-title">Upload a profile photo</div>
+          <div class="up-sub">Drag & drop or <span>browse</span> · JPG, PNG, WEBP</div>
+        </div>
+        <div class="photo-preview" id="photoPreview">
+          <img id="previewImg" src="" alt="Preview" />
+          <div class="preview-name" id="previewName"></div>
+          <button class="remove-photo" id="removePhoto" type="button">Remove photo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">REGISTER FOR THE OVRLOOKD SNEAKER →</button>
+      <p class="submit-note">Registrations reviewed by the OVRLOOKD team · Spots limited to 12 streamers</p>
+    </div>
+
+  </form>
+
+  <!-- Success -->
+  <div class="success" id="successMsg">
+    <span class="success-icon">⚽</span>
+    <h2>You're Registered!</h2>
+    <p>Your entry for the <strong>OVRLOOKD Sneaker</strong> has been received. Watch out for the live draw stream by Slim2TheGlobe — and start preparing your tactics. See you at 7:00 PM.</p>
+  </div>
+
+  <div class="footer">
+    OVRLOOKD Sneaker &nbsp;·&nbsp; Hosted by Slim2TheGlobe &nbsp;·&nbsp; EAFC26 Creator Tournament
+  </div>
+
+</div>
+
+<script>
+  const form = document.getElementById('rsvpForm');
+  const successEl = document.getElementById('successMsg');
+
+  function validate() {
+    let ok = true;
+
+    const textChecks = [
+      { id: 'f-name',     name: 'name',            test: v => v.trim().length > 0 },
+      { id: 'f-streamer', name: 'streamer_name',   test: v => v.trim().length > 0 },
+      { id: 'f-email',    name: 'email',           test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'f-channel',  name: 'channel_url',     test: v => v.trim().length > 0 },
+      { id: 'f-ingame',   name: 'ingame_username', test: v => v.trim().length > 0 },
+    ];
+
+    textChecks.forEach(({ id, name, test }) => {
+      const el = form.querySelector(`input[name="${name}"]`);
+      const field = document.getElementById(id);
+      const pass = test(el.value);
+      field.classList.toggle('invalid', !pass);
+      if (!pass) ok = false;
+    });
+
+    const pField = document.getElementById('f-platform');
+    const pOk = !!form.querySelector('input[name="platform"]:checked');
+    pField.classList.toggle('invalid', !pOk);
+    if (!pOk) ok = false;
+
+    const rField = document.getElementById('f-reqs');
+    const rOk = [...form.querySelectorAll('input[name^="req_"]')].every(cb => cb.checked);
+    rField.classList.toggle('invalid', !rOk);
+    if (!rOk) ok = false;
+
+    const aField = document.getElementById('f-rules');
+    const aOk = ['agree_rules','agree_draw','agree_kickoff'].every(n => form.querySelector(`input[name="${n}"]`).checked);
+    aField.classList.toggle('invalid', !aOk);
+    if (!aOk) ok = false;
+
+    return ok;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (validate()) {
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'SUBMITTING...';
+      btn.disabled = true;
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch('https://formspree.io/f/mojpbokk', {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          successEl.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          btn.textContent = 'REGISTER FOR THE OVRLOOKD SNEAKER →';
+          btn.disabled = false;
+          alert('Something went wrong. Please try again.');
+        }
+      } catch {
+        btn.textContent = 'REGISTER FOR THE OVRLOOKD SNEAKER →';
+        btn.disabled = false;
+        alert('Network error. Please check your connection and try again.');
+      }
+    }
+  });
+
+  form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
+  form.addEventListener('change', e => e.target.closest('.field')?.classList.remove('invalid'));
+
+  // Photo upload
+  const photoInput = document.getElementById('photoInput');
+  const photoBox = document.getElementById('photoBox');
+  const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+  const photoPreview = document.getElementById('photoPreview');
+  const previewImg = document.getElementById('previewImg');
+  const previewName = document.getElementById('previewName');
+  const removePhoto = document.getElementById('removePhoto');
+
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImg.src = e.target.result;
+      previewName.textContent = file.name;
+      uploadPlaceholder.style.display = 'none';
+      photoPreview.style.display = 'flex';
+      photoBox.classList.add('has-photo');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  removePhoto.addEventListener('click', e => {
+    e.stopPropagation();
+    photoInput.value = '';
+    previewImg.src = '';
+    previewName.textContent = '';
+    uploadPlaceholder.style.display = '';
+    photoPreview.style.display = 'none';
+    photoBox.classList.remove('has-photo');
+  });
+</script>
+</body>
+</html>
